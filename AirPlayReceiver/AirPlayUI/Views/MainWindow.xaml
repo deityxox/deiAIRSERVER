@@ -1,0 +1,223 @@
+<Window
+    x:Class="AirPlayUI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="AirPlay Receiver"
+    Width="900"
+    Height="700">
+
+    <Grid Padding="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Başlık -->
+        <StackPanel Grid.Row="0" Spacing="10">
+            <TextBlock Text="AirPlay Receiver" 
+                       FontSize="32" 
+                       FontWeight="Bold"
+                       Foreground="{ThemeResource SystemAccentColor}"/>
+            <TextBlock Text="iPhone ekranınızı Windows'a yansıtın" 
+                       FontSize="14"
+                       Opacity="0.7"/>
+        </StackPanel>
+
+        <!-- Ana İçerik -->
+        <ScrollViewer Grid.Row="1" Margin="0,20,0,0">
+            <StackPanel Spacing="20">
+                
+                <!-- Durum Kartı -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Sunucu Durumu" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"/>
+                        
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Spacing="8">
+                                <TextBlock Text="Durum:" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="StatusTextBlock" 
+                                           Text="Duruyor" 
+                                           Foreground="Gray"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <TextBlock Text="Bağlı Cihaz:" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ConnectedDeviceTextBlock" 
+                                           Text="Yok" 
+                                           Foreground="Gray"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Spacing="8">
+                                <TextBlock Text="FPS:" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="FPSTextBlock" 
+                                           Text="--" 
+                                           Foreground="Gray"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <TextBlock Text="Çözünürlük:" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ResolutionTextBlock" 
+                                           Text="--" 
+                                           Foreground="Gray"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ayarlar Kartı -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Ayarlar" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"/>
+
+                        <!-- Sunucu Adı -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Sunucu Adı" FontWeight="SemiBold"/>
+                            <TextBox x:Name="ServerNameTextBox" 
+                                     PlaceholderText="AirPlayReceiver"
+                                     Text="MyAirPlayReceiver"/>
+                        </StackPanel>
+
+                        <!-- GPU Seçimi -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="GPU Seçimi" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="GPUTypeComboBox" 
+                                      SelectedIndex="0">
+                                <ComboBoxItem Content="Otomatik (Auto)" Tag="0"/>
+                                <ComboBoxItem Content="Intel iGPU" Tag="1"/>
+                                <ComboBoxItem Content="NVIDIA dGPU" Tag="2"/>
+                                <ComboBoxItem Content="AMD dGPU" Tag="3"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- FPS Sınırı -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Maksimum FPS" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="FPSComboBox" 
+                                      SelectedIndex="1">
+                                <ComboBoxItem Content="30 FPS" Tag="30"/>
+                                <ComboBoxItem Content="60 FPS" Tag="60"/>
+                                <ComboBoxItem Content="120 FPS" Tag="120"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Çözünürlük Sınırı -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Maksimum Çözünürlük" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="ResolutionComboBox" 
+                                      SelectedIndex="0">
+                                <ComboBoxItem Content="1920x1080 (Full HD)" Tag="1920x1080"/>
+                                <ComboBoxItem Content="1280x720 (HD)" Tag="1280x720"/>
+                                <ComboBoxItem Content="2560x1440 (2K)" Tag="2560x1440"/>
+                                <ComboBoxItem Content="3840x2160 (4K)" Tag="3840x2160"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Ağ Bağdaştırıcısı -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Ağ Bağdaştırıcısı" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="NetworkAdapterComboBox" 
+                                      PlaceholderText="Otomatik seç"/>
+                            <!-- Dinamik olarak doldurulacak -->
+                        </StackPanel>
+
+                        <!-- Ses Çıkış Cihazı -->
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Ses Çıkış Cihazı" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="AudioOutputComboBox" 
+                                      PlaceholderText="Varsayılan cihaz"/>
+                            <!-- Dinamik olarak doldurulacak -->
+                        </StackPanel>
+
+                        <!-- Donanım Hızlandırma -->
+                        <ToggleSwitch x:Name="HardwareDecodingToggle" 
+                                      Header="Donanım Hızlandırma (DXVA2)"
+                                      IsOn="True"
+                                      OffContent="Kapalı"
+                                      OnContent="Açık"/>
+
+                        <!-- Tam Ekran Modu -->
+                        <ToggleSwitch x:Name="FullscreenModeToggle" 
+                                      Header="Tam Ekran Modu"
+                                      IsOn="False"
+                                      OffContent="Kapalı"
+                                      OnContent="Açık"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Log Paneli -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Log" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"/>
+                        <ScrollViewer Height="150" 
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <TextBox x:Name="LogTextBox" 
+                                     IsReadOnly="True"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     FontFamily="Consolas"
+                                     FontSize="12"
+                                     Background="Transparent"
+                                     BorderThickness="0"/>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Alt Butonlar -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right"
+                    Spacing="10"
+                    Margin="0,20,0,0">
+            
+            <Button x:Name="StartButton" 
+                    Content="Sunucuyu Başlat"
+                    Click="StartButton_Click"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Padding="20,10"/>
+            
+            <Button x:Name="StopButton" 
+                    Content="Durdur"
+                    Click="StopButton_Click"
+                    Padding="20,10"
+                    IsEnabled="False"/>
+        </StackPanel>
+    </Grid>
+</Window>
