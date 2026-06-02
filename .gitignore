@@ -1,0 +1,51 @@
+```
+# Build artifacts
+*.vcxproj.user
+*.userosscache
+*.suo
+*.user
+*.aps
+*.pidb
+*.log
+*.obj
+*.ilk
+*.pdb
+*.iobj
+*.ipdb
+*.tlog
+*.exp
+*.lib
+*.dll
+*.exe
+
+# Visual Studio files
+.vs/
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio Code files
+.vscode/
+
+# C# build outputs
+bin/
+obj/
+*.userprefs
+
+# Temporary files
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Dependencies
+node_modules/
+packages/
+```
